@@ -195,51 +195,6 @@
     "found_at": "2026-12-23T06:56:34Z"
   },
   {
-    "id": "62d6368309e7f91dda2a0835cdccb72e5dd52184c109d2920156b7f379a6d73a",
-    "title": "Auszeichnungen der Naturwissenschaftlichen Fakultät in Göteborg",
-    "title_original": "Awards",
-    "summary": "Die Fakultät für Naturwissenschaft und Technik der Universität Göteborg würdigt jährlich besondere Leistungen. In diesem Jahr wird der Forscher Daniel Bojar für seine kreative, verbindende Arbeit an Biomolekülen und Computermethoden geehrt. Der Text hebt hervor, wie er neue Wege für die Zellbiologie eröffnet.",
-    "category": "wissenschaft",
-    "region": "Göteborg, Schweden",
-    "published_at": null,
-    "published_time_known": false,
-    "source_name": "University of Gothenburg",
-    "source_url": "https://www.gu.se/en/science-and-technology/awards",
-    "verdict": "QUARANTAENE",
-    "verdict_reason": "Inspirierende Auszeichnung, doch die Seite wirkt wie eine Übersicht über mehrere Preise mit Standardtexten.",
-    "found_at": "2026-12-23T06:56:34Z"
-  },
-  {
-    "id": "4cf61eea1cf08398dbd022486e318c01b69023984cdea3f64bada299d0dda54c",
-    "title": "Nominierte für den Innovationspreis 2026 der Nor-Fishing",
-    "title_original": "Nominees for the Innovation Award 2026 - Nor-Fishing",
-    "summary": "Die Jury hat drei Finalisten für den Innovationspreis der Nor-Fishing-Messe benannt. Dimeq AS wurde etwa für eine Sicherheitsplattform nominiert, die Leben auf See schützen soll. Der Gewinner wird während der Messe 2026 bekanntgegeben.",
-    "category": "wissenschaft",
-    "region": "Norwegen",
-    "published_at": "2026-07-23T07:10:53Z",
-    "published_time_known": true,
-    "source_name": "Nor-Fishing",
-    "source_url": "https://nor-fishing.no/en/nominees-for-the-innovation-award-2026/",
-    "verdict": "QUARANTAENE",
-    "verdict_reason": "Positive Technikmeldung, die aber nur Nominierte nennt und das Thema Sicherheit auf See berührt.",
-    "found_at": "2026-12-23T06:56:34Z"
-  },
-  {
-    "id": "50cbeb371756dc0d858d9dae6ce39b80724408f92bd2ef6c469acfe264adc847",
-    "title": "Open-Science-Preis für Professor Sampsa Hautaniemi",
-    "title_original": "University of Helsinki Open Science Award granted to Professor Sampsa Hautaniemi",
-    "summary": "Die Universität Helsinki ehrt Professor Hautaniemi für seinen Einsatz für offene Forschungsdaten und offene Software. Seine Gruppe stellt Werkzeuge und Analysemethoden der Forschungsgemeinschaft zur Verfügung. Die Arbeit wird als wichtiger Beitrag für eine offene Wissenschaft gewürdigt.",
-    "category": "wissenschaft",
-    "region": "Finnland",
-    "published_at": "2026-11-09T09:59:48Z",
-    "published_time_known": true,
-    "source_name": "University of Helsinki",
-    "source_url": "https://www.helsinki.fi/en/news/university/university-helsinki-open-science-award-granted-professor-sampsa-hautaniemi",
-    "verdict": "QUARANTAENE",
-    "verdict_reason": "Inhaltlich positiv, doch der Forschungskontext berührt Krebsdaten und ist daher ein Grenzfall.",
-    "found_at": "2026-12-23T06:56:34Z"
-  },
-  {
     "id": "09d5497e6a76a37358c8ff135cc04b614f66d42430ee2caa7c380702baf69945",
     "title": "Wildtierstation in Oregon mit Rekordjahr",
     "title_original": "Think Wild Treats More Than 1,000 Animals in Record-Breaking Year",
@@ -507,21 +462,6 @@
     "source_url": "https://www.wanderbares-deutschland.de/wege/weg-des-monats",
     "verdict": "QUARANTAENE",
     "verdict_reason": "Der Text ist eine gesponserte Rubrik mit Werbehinweis und ohne klaren Artikelcharakter, daher ist eine Prüfung nötig.",
-    "found_at": "2026-12-23T06:56:34Z"
-  },
-  {
-    "id": "c6f8e255d90515f078ee36f7b642035171e6a85f0c2aa3f9f2b9f0b1e11ce547",
-    "title": "Dänemark plant Fördermittel für Festivals und Kulturerbe",
-    "title_original": "Denmark proposes DKK 49.2m for festivals and cultural heritage",
-    "summary": "Das dänische Kulturministerium hat ein zweites Förderpaket über 49,2 Millionen Kronen vorgeschlagen. Es soll Festivals, Museen, junge Kulturschaffende und den Schutz des kulturellen Erbes auch in kleineren Städten unterstützen.",
-    "category": "kultur",
-    "region": "Dänemark",
-    "published_at": "2026-12-18T07:16:42Z",
-    "published_time_known": true,
-    "source_name": "The Baltic Review",
-    "source_url": "https://baltic-review.com/denmark-cultural-funding-festivals-young-artists-heritage-2026/",
-    "verdict": "QUARANTAENE",
-    "verdict_reason": "Ein Vorschlag im parlamentarischen Verfahren berührt Politik, ist aber freundlich und ohne Polemik.",
     "found_at": "2026-12-23T06:56:34Z"
   },
   {
