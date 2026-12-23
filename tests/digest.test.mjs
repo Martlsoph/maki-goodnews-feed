@@ -13,8 +13,8 @@ const config = await loadConfig();
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json' } });
 const usage = { input_tokens: 1000, output_tokens: 100, server_tool_use: { web_search_requests: 1 } };
-const page = (date) => new Response(
-  `<html lang="de"><head>${date ? `<meta property="article:published_time" content="${date}">` : ''}</head><body><article><p>Ein schöner Text.</p></article></body></html>`,
+const page = (date, text = 'Ein schöner Text. '.repeat(30)) => new Response(
+  `<html lang="de"><head>${date ? `<meta property="article:published_time" content="${date}">` : ''}</head><body><article><p>${text}</p></article></body></html>`,
   { headers: { 'content-type': 'text/html; charset=utf-8' } },
 );
 
@@ -87,6 +87,15 @@ test('ganzer Lauf: Dublette, fehlendes Datum, 403, 404, pause_turn', async () =>
   assert.equal(fetched.filter((u) => u.endsWith('gesperrt')).length, 3);
   assert.equal(fetched.filter((u) => u.endsWith('weg')).length, 1);
   assert.equal((await read(d, 'positive')).length, 1);
+});
+
+test('Seite ohne Artikeltext fliegt raus, die Suche kennt das Datum', async () => {
+  const d = await dir();
+  const requests = [];
+  const { counts } = await run(d, { apiFetch: fakeApi([{ url: 'https://a.de/leer', title: 'Schön' }], { requests }), pageFetch: async () => page('2026-12-01', 'Bitte warten.') });
+  assert.equal(counts.empty, 1);
+  assert.equal(requests.some((r) => !r.tools), false, 'keine Bewertung bezahlt');
+  assert.match(requests[0].messages[0].content, /Heute ist der 2026-12-23/);
 });
 
 test('dry_run speichert nichts', async () => {

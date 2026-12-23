@@ -16,6 +16,7 @@ const SEARCH_LIMIT = 40;          // harte Obergrenze je Lauf bzw. je Backfill-M
 const SEARCHES_PER_REQUEST = 3;
 const BATCH_SIZE = 8;
 const MAX_ATTEMPTS = 3;           // erster Versuch plus 2 Wiederholungen
+const MIN_TEXT = 300;             // weniger Zeichen: keine richtige Artikelseite
 
 export function isDue(lastRun, now = new Date(), hours = 20) {
   const last = Date.parse(lastRun?.finished_at ?? '');
@@ -49,11 +50,12 @@ export function searchTasks(plan, count, offset) {
   });
 }
 
-function searchRequest(model, system, task, maxUses, period) {
+function searchRequest(model, system, task, maxUses, period, today) {
   const content = [
     `Suche mit dem Websuche-Werkzeug nach einzelnen Artikeln mit guten Nachrichten, ${maxUses} verschiedene Suchanfragen.`,
     `Thema: ${task.topic.category} (${task.topic.hint}). Region: ${task.region.name}. Sprache: ${task.region.language}. Ankerwort als Anregung: ${task.anchor}.`,
-    `Zeitraum: ${period}.`,
+    `Heute ist der ${today}. Zeitraum: ${period}. Nimm Monat und Jahr in die Suchanfragen auf, damit ältere Artikel wegbleiben.`,
+    'Suche redaktionelle Nachrichtenartikel, keine Shops, Kursangebote, Firmenseiten oder Übersichten.',
     'Antworte danach nur mit dem Wort: fertig',
   ].join('\n');
   return {
@@ -79,7 +81,7 @@ export async function runDigest({ mode = 'regular', month, dryRun = false, maxSe
   const client = createClient({ apiKey, fetchFn: apiFetch, wait, onUsage: meter.add });
   const budget = Math.max(0, Math.min(Number(maxSearches) || SEARCH_LIMIT, SEARCH_LIMIT));
   const known = new Set([...archive.positive, ...archive.quarantine].map((e) => e.id));
-  const counts = { hits: 0, candidates: 0, positive: 0, quarantine: 0, rejected: 0, duplicate: 0, filtered: 0, tooOld: 0, unreachable: 0, gone: 0, failed: 0 };
+  const counts = { hits: 0, candidates: 0, positive: 0, quarantine: 0, rejected: 0, duplicate: 0, filtered: 0, empty: 0, tooOld: 0, unreachable: 0, gone: 0, failed: 0 };
   const report = [];
   const note = (verdict, title, url, reason) => report.push({ verdict, title, url, reason });
   const done = (id) => { archive.seen[id] = 0; };                       // 0 = erledigt
@@ -87,7 +89,7 @@ export async function runDigest({ mode = 'regular', month, dryRun = false, maxSe
   const isKnown = (id) => known.has(id) || archive.seen[id] === 0 || archive.seen[id] >= MAX_ATTEMPTS;
 
   // 1. Suchen
-  const period = mode === 'backfill' ? `veröffentlicht im Monat ${month}` : 'in den letzten Wochen neu veröffentlicht';
+  const period = mode === 'backfill' ? `veröffentlicht im Monat ${month}` : 'neu veröffentlicht in den letzten 6 Wochen';
   const offset = mode === 'backfill' ? backfillMonths(now).indexOf(month) * 14 : Math.floor(now.getTime() / (3.5 * 86400000)) * 14;
   const tasks = searchTasks(config.plan, Math.ceil(budget / SEARCHES_PER_REQUEST), Math.max(0, offset));
   const found = new Map();
@@ -99,7 +101,7 @@ export async function runDigest({ mode = 'regular', month, dryRun = false, maxSe
     reserved += maxUses;
     let result;
     try {
-      result = await client.run(searchRequest(models.search, prompt, task, maxUses, period));
+      result = await client.run(searchRequest(models.search, prompt, task, maxUses, period, now.toISOString().slice(0, 10)));
     } catch (err) {
       if (err.fatal) throw err;
       searchFailures++;
@@ -142,6 +144,7 @@ export async function runDigest({ mode = 'regular', month, dryRun = false, maxSe
     if (info.date && info.date.value.slice(0, 10) < oldest) { counts.tooOld++; done(c.id); continue; }
     const word = blockedWord(lists, info.description, info.lang);
     if (word) { counts.filtered++; done(c.id); note('GEFILTERT', c.titleOriginal, c.url, `Beschreibung enthält „${word}“`); continue; }
+    if (info.text.length < MIN_TEXT) { counts.empty++; done(c.id); note('GEFILTERT', c.titleOriginal, c.url, 'Seite ohne Artikeltext'); continue; }
     candidates.push({ ...c, ...info });
   }
   counts.candidates = candidates.length;

@@ -42,5 +42,10 @@ Du suchst und bewertest angenehme, positive Nachrichten für eine werbefreie App
 
 ## Urteil
 1. `POSITIV`: eindeutig wohltuend, konstruktiv, leicht oder inspirierend, kein Ausschluss berührt.
-2. `QUARANTAENE`: jeder Zweifel, etwa Grenzgebiet, gemischter Ton, unklarer Gesundheitsbezug, kein belegtes Datum, Werbetext, Übersichtsseite statt Artikel.
-3. `ABGELEHNT`: eindeutiger Verstoß oder belastend.
+2. `QUARANTAENE`: jeder Zweifel, etwa Grenzgebiet, gemischter Ton, unklarer Gesundheitsbezug, kein belegtes Datum.
+3. `ABGELEHNT`: eindeutiger Verstoß oder belastend. Ebenso immer ABGELEHNT, weil es keine Nachricht ist:
+   - Werbung, Shop-, Produkt-, Kurs-, Buchungs- oder Firmenseiten
+   - Übersichts-, Listen-, Verzeichnis-, Termin- und Statistikseiten mit vielen Einträgen statt eines Artikels
+   - Seiten ohne eigentlichen Artikeltext
+
+QUARANTAENE ist nur für echte inhaltliche Zweifel an einem richtigen Artikel da.
