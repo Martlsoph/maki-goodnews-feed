@@ -1,27 +1,27 @@
 {
-  "finished_at": "2026-12-23T08:37:25.931Z",
+  "finished_at": "2026-12-23T08:43:54.856Z",
   "mode": "backfill",
-  "month": "2026-06",
+  "month": "2026-07",
   "counts": {
-    "hits": 354,
-    "candidates": 167,
-    "positive": 13,
-    "quarantine": 26,
-    "rejected": 114,
-    "duplicate": 14,
-    "filtered": 13,
-    "empty": 27,
-    "tooOld": 89,
-    "unreachable": 46,
-    "gone": 12,
-    "failed": 0
+    "hits": 349,
+    "candidates": 166,
+    "positive": 10,
+    "quarantine": 24,
+    "rejected": 113,
+    "duplicate": 17,
+    "filtered": 19,
+    "empty": 31,
+    "tooOld": 85,
+    "unreachable": 37,
+    "gone": 11,
+    "failed": 2
   },
   "cost": {
     "requests": 35,
     "searches": 40,
-    "inputTokens": 733311,
-    "outputTokens": 55809,
-    "usd": 0.5012,
+    "inputTokens": 744708,
+    "outputTokens": 57528,
+    "usd": 0.5032,
     "unknownModel": false
   }
 }
