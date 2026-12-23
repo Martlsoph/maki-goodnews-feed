@@ -1,1 +1,26 @@
-{}
+{
+  "finished_at": "2026-12-23T06:56:34.621Z",
+  "mode": "regular",
+  "counts": {
+    "hits": 367,
+    "candidates": 176,
+    "positive": 15,
+    "quarantine": 36,
+    "rejected": 110,
+    "duplicate": 15,
+    "filtered": 0,
+    "empty": 7,
+    "tooOld": 122,
+    "unreachable": 37,
+    "gone": 25,
+    "failed": 0
+  },
+  "cost": {
+    "requests": 36,
+    "searches": 40,
+    "inputTokens": 709949,
+    "outputTokens": 59530,
+    "usd": 0.5008,
+    "unknownModel": false
+  }
+}
