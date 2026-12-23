@@ -1,0 +1,73 @@
+name: Gute Nachrichten
+
+# Sonntag und Mittwoch, je ein Termin plus zwei Ersatzstarts (GitHub startet unzuverlaessig).
+# Das Skript beendet sich ohne API-Aufruf, wenn der letzte Lauf keine 20 Stunden her ist.
+on:
+  schedule:
+    - cron: '7 10 * * 0'
+      timezone: 'Europe/Berlin'
+    - cron: '7 13 * * 0'
+      timezone: 'Europe/Berlin'
+    - cron: '7 17 * * 0'
+      timezone: 'Europe/Berlin'
+    - cron: '7 15 * * 3'
+      timezone: 'Europe/Berlin'
+    - cron: '7 18 * * 3'
+      timezone: 'Europe/Berlin'
+    - cron: '7 21 * * 3'
+      timezone: 'Europe/Berlin'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'regular = Neues, backfill = seit Juni 2026'
+        type: choice
+        options: [regular, backfill]
+        default: regular
+      dry_run:
+        description: 'Nur testen, nichts speichern (kostet trotzdem Geld)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: good-news-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    # Zeitplan erst aktiv, wenn die Repo-Variable GOODNEWS_AUTOMATIK = an ist.
+    if: github.event_name == 'workflow_dispatch' || vars.GOODNEWS_AUTOMATIK == 'an'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Tests
+        run: node --test
+
+      - name: Suchen und bewerten
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MODE: ${{ inputs.mode || 'regular' }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          SCHEDULED: ${{ github.event_name == 'schedule' }}
+        run: |
+          set -e
+          if [ "$MODE" = "backfill" ]; then
+            for month in $(node scripts/curate_digest.mjs --list-months); do
+              echo "== $month =="
+              BACKFILL_MONTH="$month" node scripts/curate_digest.mjs
+              if [ "$DRY_RUN" != "true" ]; then bash scripts/commit.sh "Nachrichten $month"; fi
+            done
+          else
+            node scripts/curate_digest.mjs
+            if [ "$DRY_RUN" != "true" ]; then bash scripts/commit.sh; fi
+          fi

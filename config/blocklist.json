@@ -1,0 +1,18 @@
+{
+  "de": [
+    { "wort": "Impfung" }, { "wort": "Impfungen" }, { "wort": "Impfstoff" }, { "wort": "Impfstoffe" },
+    { "wort": "geimpft" }, { "wort": "Vakzin" }, { "wort": "Tumor" }, { "wort": "Tumore" }, { "wort": "Tumoren" },
+    { "wort": "Chemo" }, { "wort": "Chemotherapie" },
+    { "wort": "Krieg", "auch_wortende": true },
+    { "wort": "Mord" }, { "wort": "Morde" },
+    { "wort": "Diät" }, { "wort": "Diäten" },
+    { "wort": "Abnehmen", "gross_klein_beachten": true },
+    { "wort": "Brustkrebs" }, { "wort": "Hautkrebs" }, { "wort": "Lungenkrebs" },
+    { "wort": "Krebserkrankung" }, { "wort": "Krebstherapie" }, { "wort": "Krebspatient" }
+  ],
+  "en": [
+    { "wort": "vaccine" }, { "wort": "vaccines" }, { "wort": "tumor" }, { "wort": "tumors" },
+    { "wort": "tumour" }, { "wort": "tumours" }, { "wort": "chemotherapy" },
+    { "wort": "murder" }, { "wort": "murders" }, { "wort": "war" }, { "wort": "wars" }, { "wort": "weight loss" }
+  ]
+}

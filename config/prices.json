@@ -1,0 +1,11 @@
+{
+  "_stand": "23.12.2026, platform.claude.com/docs, US-Dollar je Million Tokens",
+  "web_search_per_search": 0.01,
+  "models": {
+    "claude-haiku-5-5": {
+      "tier_limit_tokens": 100000,
+      "low":  { "input": 0.10, "output": 0.50, "cache_write": 0.125, "cache_read": 0.01 },
+      "high": { "input": 0.50, "output": 2.50, "cache_write": 0.625, "cache_read": 0.05 }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "topics": [
+    { "category": "natur", "hint": "Tierwelt, Renaturierung, Gärten, Landschaften" },
+    { "category": "reisen", "hint": "schöne Orte, Geheimtipps, nachhaltige Routen, Zugreisen, Naturparks" },
+    { "category": "kultur", "hint": "Kunst, Musik, Architektur, Handwerk, Bücher" },
+    { "category": "wissenschaft", "hint": "Wissenschaft und Technik zum Staunen" },
+    { "category": "gemeinschaft", "hint": "Hilfsbereitschaft, lokale Tierrettung, Vereine, Stiftungen" },
+    { "category": "sport", "hint": "Fairplay, Breitensport, menschliche Gesten" },
+    { "category": "kulinarik", "hint": "Genuss, regionale Küche, Handwerk rund ums Essen" },
+    { "category": "sanfte_gesundheit", "hint": "Kräuterkunde, Kneipp, Waldbaden, Bewegungspraktiken" }
+  ],
+  "regions": [
+    { "name": "Deutschland", "language": "Deutsch" },
+    { "name": "Österreich und Schweiz", "language": "Deutsch" },
+    { "name": "Großbritannien und Irland", "language": "Englisch" },
+    { "name": "Skandinavien", "language": "Englisch" },
+    { "name": "Südeuropa", "language": "Deutsch oder Englisch" },
+    { "name": "Mittel- und Osteuropa", "language": "Deutsch oder Englisch" },
+    { "name": "USA", "language": "Englisch" },
+    { "name": "Kanada", "language": "Englisch" },
+    { "name": "Australien und Neuseeland", "language": "Englisch" },
+    { "name": "Japan", "language": "Englisch oder Japanisch" },
+    { "name": "China (nur klare Fortschritte)", "language": "Englisch oder Chinesisch" }
+  ],
+  "anchors": ["Neueröffnung", "Rekord", "Renaturierung", "wiederentdeckt", "Fairplay", "Auszeichnung", "Geheimtipp", "restored", "rediscovered", "milestone"]
+}

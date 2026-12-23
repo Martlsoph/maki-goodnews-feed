@@ -1,0 +1,7 @@
+{
+  "name": "maki-goodnews-feed",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" }
+}
