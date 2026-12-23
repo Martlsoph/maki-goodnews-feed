@@ -38,14 +38,23 @@ export function oldestAllowed(mode, now = new Date()) {
   return d.toISOString().slice(0, 10);
 }
 
-// Themen und Regionen wechseln von Lauf zu Lauf.
+// Jede zweite Suche gilt Menschen im Alltag, die andere Hälfte den übrigen Themen. Alles wechselt von Lauf zu Lauf.
 export function searchTasks(plan, count, offset) {
+  const { everyday, topics, regions, anchors } = plan;
   return Array.from({ length: count }, (_, i) => {
     const n = offset + i;
+    const k = Math.floor(n / 2);
+    if (n % 2 === 0) {
+      return {
+        topic: { category: everyday.category, hint: everyday.hints[k % everyday.hints.length] },
+        region: regions[(k * 5 + Math.floor(k / everyday.hints.length)) % regions.length],
+        anchor: everyday.anchors[(k * 3) % everyday.anchors.length],
+      };
+    }
     return {
-      topic: plan.topics[n % plan.topics.length],
-      region: plan.regions[(n * 3 + Math.floor(n / plan.topics.length)) % plan.regions.length],
-      anchor: plan.anchors[(n * 7) % plan.anchors.length],
+      topic: topics[k % topics.length],
+      region: regions[(k * 3 + Math.floor(k / topics.length)) % regions.length],
+      anchor: anchors[(k * 7) % anchors.length],
     };
   });
 }

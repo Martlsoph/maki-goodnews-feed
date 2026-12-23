@@ -19,9 +19,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'regular = Neues, backfill = seit Juni 2026'
+        description: 'regular = Neues, backfill = seit Juni 2026, rejudge = Archiv neu prüfen'
         type: choice
-        options: [regular, backfill]
+        options: [regular, backfill, rejudge]
         default: regular
       dry_run:
         description: 'Nur testen, nichts speichern (kostet trotzdem Geld)'
@@ -67,6 +67,9 @@ jobs:
               BACKFILL_MONTH="$month" node scripts/curate_digest.mjs
               if [ "$DRY_RUN" != "true" ]; then bash scripts/commit.sh "Nachrichten $month"; fi
             done
+          elif [ "$MODE" = "rejudge" ]; then
+            node scripts/rejudge.mjs
+            if [ "$DRY_RUN" != "true" ]; then bash scripts/commit.sh "Alte Meldungen neu geprüft"; fi
           else
             node scripts/curate_digest.mjs
             if [ "$DRY_RUN" != "true" ]; then bash scripts/commit.sh; fi

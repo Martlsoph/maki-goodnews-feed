@@ -1,10 +1,20 @@
 {
+  "everyday": {
+    "category": "gemeinschaft",
+    "hints": [
+      "Nachbarn helfen einander",
+      "neuer Kindergarten, Spielplatz oder Treffpunkt eröffnet",
+      "Ehrenamtliche haben gemeinsam etwas geschafft",
+      "einem Menschen oder einer Familie wurde geholfen",
+      "Schule, Dorfladen, Verein oder Stadtviertel: etwas ist gelungen"
+    ],
+    "anchors": ["eröffnet", "geholfen", "gemeinsam geschafft", "Nachbarn", "neighbours helped", "volunteers built", "community opens"]
+  },
   "topics": [
     { "category": "natur", "hint": "Tierwelt, Renaturierung, Gärten, Landschaften" },
     { "category": "reisen", "hint": "schöne Orte, Geheimtipps, nachhaltige Routen, Zugreisen, Naturparks" },
     { "category": "kultur", "hint": "Kunst, Musik, Architektur, Handwerk, Bücher" },
     { "category": "wissenschaft", "hint": "Wissenschaft und Technik zum Staunen" },
-    { "category": "gemeinschaft", "hint": "Hilfsbereitschaft, lokale Tierrettung, Vereine, Stiftungen" },
     { "category": "sport", "hint": "Fairplay, Breitensport, menschliche Gesten" },
     { "category": "kulinarik", "hint": "Genuss, regionale Küche, Handwerk rund ums Essen" },
     { "category": "sanfte_gesundheit", "hint": "Kräuterkunde, Kneipp, Waldbaden, Bewegungspraktiken" }
@@ -22,5 +32,5 @@
     { "name": "Japan", "language": "Englisch oder Japanisch" },
     { "name": "China (nur klare Fortschritte)", "language": "Englisch oder Chinesisch" }
   ],
-  "anchors": ["Neueröffnung", "Rekord", "Renaturierung", "wiederentdeckt", "Fairplay", "Auszeichnung", "Geheimtipp", "restored", "rediscovered", "milestone"]
+  "anchors": ["Neueröffnung", "Rekord", "Renaturierung", "wiederentdeckt", "Fairplay", "Jubiläum", "restored", "rediscovered", "milestone"]
 }

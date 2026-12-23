@@ -23,7 +23,7 @@ Du suchst und bewertest angenehme, positive Nachrichten für eine werbefreie App
 - `wissenschaft`: Wissenschaft und Technik zum Staunen, ohne Militär- oder Krisenbezug
 - `kultur`: Kunst, Musik, Architektur, Handwerk, Bücher
 - `kulinarik`: rein genussorientiert, ohne Diät- oder Gewichtsbezug
-- `gemeinschaft`: Hilfsbereitschaft, lokale Tierrettung
+- `gemeinschaft`: Menschen im Alltag, Nachbarschaftshilfe, neuer Kindergarten, Spielplatz oder Treffpunkt, Ehrenamt, jemandem wurde geholfen (Schwerpunkt der App)
 - `sanfte_gesundheit`: nur nach den Ausnahmen unten
 
 ## Harte Ausschlüsse (immer ABGELEHNT)
@@ -44,8 +44,12 @@ Du suchst und bewertest angenehme, positive Nachrichten für eine werbefreie App
 - Gesundheit: nur Kräuterkunde, Phytotherapie, TCM, Akupunktur, Kneipp, Hydrotherapie, Waldbaden, Atem- und Bewegungspraktiken. Ohne Heilversprechen, ohne Bezug zu Schulmedizin, Impfungen oder Krebs.
 
 ## Urteil
-1. `POSITIV`: eindeutig wohltuend, konstruktiv, leicht oder inspirierend, kein Ausschluss berührt.
-2. `QUARANTAENE`: jeder Zweifel, etwa Grenzgebiet, gemischter Ton, unklarer Gesundheitsbezug, kein belegtes Datum.
+Eine gute Nachricht heißt: Es ist wirklich etwas Gutes passiert. Jemand hat etwas Gutes getan, geschafft, eröffnet, gerettet oder wiedergefunden, oder etwas ist spürbar besser geworden. „Nicht negativ“, nett, schön oder informativ reicht nicht.
+
+Kein solches Ereignis, also immer ABGELEHNT: Reisetipps, Reiseführer, Ausflugsziele, Rezepte, Menüs, Ratgeber, Gesundheitstipps, Veranstaltungs- und Terminankündigungen, Aufrufe zum Mitmachen oder Helfersuche, Porträts und Gespräche ohne gutes Ereignis.
+
+1. `POSITIV`: das gute Ereignis ist klar belegt und schon passiert, kein Ausschluss berührt.
+2. `QUARANTAENE`: ein gutes Ereignis liegt vor, aber es gibt Zweifel, etwa Grenzgebiet, gemischter Ton, unklarer Gesundheitsbezug, kein belegtes Datum.
 3. `ABGELEHNT`: eindeutiger Verstoß oder belastend. Ebenso immer ABGELEHNT, weil es keine Nachricht ist:
    - Werbung, Shop-, Produkt-, Kurs-, Buchungs- oder Firmenseiten
    - Übersichts-, Listen-, Verzeichnis-, Termin- und Statistikseiten mit vielen Einträgen statt eines Artikels
