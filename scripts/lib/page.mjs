@@ -115,10 +115,10 @@ function findDate(html, meta, nodes, now) {
   return null;
 }
 
-function bodyText(html) {
+function bodyText(html, limit = TEXT_LIMIT) {
   const clean = html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<(script|style|noscript|svg|nav|header|footer|aside|form)\b[\s\S]*?<\/\1>/gi, ' ');
   const part = /<article\b[\s\S]*<\/article>/i.exec(clean)?.[0] ?? /<main\b[\s\S]*<\/main>/i.exec(clean)?.[0] ?? /<body\b[\s\S]*/i.exec(clean)?.[0] ?? clean;
-  return decodeEntities(part.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim().slice(0, TEXT_LIMIT);
+  return decodeEntities(part.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim().slice(0, limit);
 }
 
 export function extractPage(html, url, now = new Date()) {
@@ -132,5 +132,6 @@ export function extractPage(html, url, now = new Date()) {
     sourceName: (meta['og:site_name'] || decodeEntities(publisher || '') || host).trim().slice(0, 80),
     date: findDate(html, meta, nodes, now),
     text: bodyText(html),
+    fullText: bodyText(html, Infinity),
   };
 }

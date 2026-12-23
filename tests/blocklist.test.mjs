@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { compileBlocklist, blockedWord } from '../scripts/lib/blocklist.mjs';
+import { compileBlocklist, blockedWord, alwaysBlockedWord } from '../scripts/lib/blocklist.mjs';
 
 const lists = compileBlocklist(JSON.parse(await readFile(new URL('../config/blocklist.json', import.meta.url), 'utf8')));
 
@@ -21,4 +21,12 @@ test('gesperrte Wörter werden erkannt', () => {
 
 test('andere Sprachen entscheidet die KI', () => {
   assert.equal(blockedWord(lists, 'La guerre est finie, war', 'fr'), null);
+});
+
+test('Klimawandel fliegt in jeder Sprache raus', () => {
+  for (const t of ['Trotz Klimawandels blüht der Garten', 'Klimawandelfolgen', 'Birds and Climate\nChange', 'El cambio climático', 'As mudanças climáticas', 'Les changements climatiques', '气候变化', 'Klima\u00adwandel']) {
+    assert.ok(alwaysBlockedWord(lists, t), t);
+    assert.ok(blockedWord(lists, t, 'fr'), t);
+  }
+  assert.equal(alwaysBlockedWord(lists, 'Mildes Klima am Bodensee, Klimaanlage, Wandel im Dorf'), null);
 });

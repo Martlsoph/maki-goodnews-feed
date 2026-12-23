@@ -60,21 +60,6 @@
     "found_at": "2026-12-23T06:56:34Z"
   },
   {
-    "id": "8c3440e3289eed719479fc772f6bed907893e7a13740bb4d7c71f2463829a8c4",
-    "title": "Märchenhaftes Tschechien",
-    "title_original": "thetvdb.com",
-    "summary": "Uralte Buchenwälder, Sandsteinlabyrinthe mit Höhlen und Burgen machen Tschechien zum Land der Märchen. Tiere wie Schwarzstörche, Wiedehopfe und Bären leben dort in beeindruckender Vielfalt. Der Beitrag erwähnt jedoch auch die Gefahr durch Klimawandel und einen Waldbrand, weshalb eine Prüfung sinnvoll ist.",
-    "category": "reisen",
-    "region": "Tschechien",
-    "published_at": null,
-    "published_time_known": false,
-    "source_name": "thetvdb.com",
-    "source_url": "https://thetvdb.com/series/261326-show/episodes/10024550",
-    "verdict": "QUARANTAENE",
-    "verdict_reason": "Der Ton ist überwiegend schön, doch der Waldbrand und das Verdorren der Wälder machen ihn gemischt.",
-    "found_at": "2026-12-23T06:56:34Z"
-  },
-  {
     "id": "bd8cb36923b5aa6269bac3a3df107d5f7865a0c7ea9487dbbadb3f3fcf1ccc27",
     "title": "Artenreiche Rhodopen: Wiederwildnis in Bulgarien",
     "title_original": "Rewilding Rhodope Mountains",
@@ -117,21 +102,6 @@
     "source_url": "https://www.placebee.com/hidden-gems/hidden-gems-by-rail-secret-spots-scenic-train-routes-2026",
     "verdict": "QUARANTAENE",
     "verdict_reason": "Thema passt gut, doch der Text wirkt allgemein und ist eher ein Ratgeber als eine konkrete Nachricht.",
-    "found_at": "2026-12-23T06:56:34Z"
-  },
-  {
-    "id": "a193154e6de3aa64a533cdb954be6a95538d5b38c429f3e840c0ee9109f01a53",
-    "title": "Great Koala National Park in New South Wales eröffnet",
-    "title_original": "NSW opens Great Koala National Park in major conservation milestone",
-    "summary": "Im australischen Bundesstaat New South Wales wurde der Great Koala National Park eröffnet, der mehr als 475.000 Hektar umfasst. Dort leben schätzungsweise 12.000 Koalas sowie viele weitere bedrohte Arten. Umweltverbände sehen darin einen großen Erfolg für den Naturschutz.",
-    "category": "natur",
-    "region": "New South Wales, Australien",
-    "published_at": "2026-12-05T10:04:28Z",
-    "published_time_known": true,
-    "source_name": "SBS News",
-    "source_url": "https://www.sbs.com.au/news/article/nsw-great-koala-national-park-major-conservation-milestone/s1twqvwjs",
-    "verdict": "QUARANTAENE",
-    "verdict_reason": "Eine erfreuliche Naturschutznachricht, die aber stark mit dem politischen Gesetzgebungsverfahren verknüpft ist und deshalb geprüft werden sollte.",
     "found_at": "2026-12-23T06:56:34Z"
   },
   {
@@ -432,21 +402,6 @@
     "source_url": "https://www.holidaycheck.ch/magazin/urlaubstipps/naturparks-roadtrip-ziele",
     "verdict": "QUARANTAENE",
     "verdict_reason": "Der Reisetext ist grundsätzlich erfreulich, wirkt aber stark wie Werbung für Mietwagen und ist daher ein Grenzfall.",
-    "found_at": "2026-12-23T06:56:34Z"
-  },
-  {
-    "id": "4a47e00b517586b57b4bec20549a47ec9ca45751d587255b1a1b3ffd113fdaf3",
-    "title": "Nachhaltig wandern in Frankreich",
-    "title_original": "Nachhaltig wandern: Umweltschutz in der Natur 2026",
-    "summary": "Der Text gibt praktische Tipps für umweltschonendes Wandern und Reisen in Frankreich. Er beschreibt Schutzgebiete wie die Parcs nationaux und Réserves naturelles und wirbt für Rücksicht auf Wildtiere. Die Botschaft ist wohlwollend und naturverbunden.",
-    "category": "reisen",
-    "region": "Frankreich",
-    "published_at": "2026-09-16T04:28:08Z",
-    "published_time_known": true,
-    "source_name": "Kirchengemeinde dorheim",
-    "source_url": "https://www.kirchengemeinde-dorheim.de/nachhaltiges-reisen-und-wandern-umweltschutz/",
-    "verdict": "QUARANTAENE",
-    "verdict_reason": "Der Inhalt ist erfreulich, bleibt aber ein allgemeiner Ratgeber mit Anklängen an Werbung und ohne echte Nachrichtenhaltung.",
     "found_at": "2026-12-23T06:56:34Z"
   },
   {

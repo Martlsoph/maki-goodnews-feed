@@ -4,7 +4,7 @@ import { readFile, appendFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cleanUrl, urlId } from './lib/urls.mjs';
-import { compileBlocklist, blockedWord } from './lib/blocklist.mjs';
+import { compileBlocklist, blockedWord, alwaysBlockedWord } from './lib/blocklist.mjs';
 import { fetchPage, extractPage, decodeEntities } from './lib/page.mjs';
 import { createClient, searchHits, createCostMeter } from './lib/api.mjs';
 import { loadArchive, saveArchive } from './lib/store.mjs';
@@ -145,6 +145,8 @@ export async function runDigest({ mode = 'regular', month, dryRun = false, maxSe
     const word = blockedWord(lists, info.description, info.lang);
     if (word) { counts.filtered++; done(c.id); note('GEFILTERT', c.titleOriginal, c.url, `Beschreibung enthält „${word}“`); continue; }
     if (info.text.length < MIN_TEXT) { counts.empty++; done(c.id); note('GEFILTERT', c.titleOriginal, c.url, 'Seite ohne Artikeltext'); continue; }
+    const hard = alwaysBlockedWord(lists, info.fullText);
+    if (hard) { counts.filtered++; done(c.id); note('GEFILTERT', c.titleOriginal, c.url, `Artikel enthält „${hard}“`); continue; }
     candidates.push({ ...c, ...info });
   }
   counts.candidates = candidates.length;
@@ -172,6 +174,8 @@ export async function runDigest({ mode = 'regular', month, dryRun = false, maxSe
       const v = verdicts[n];
       if (!v) { counts.failed++; tried(c.id); return; }
       done(c.id);
+      const hard = alwaysBlockedWord(lists, v.title, v.summary);
+      if (hard) { counts.rejected++; note('ABGELEHNT', c.titleOriginal, c.url, `Enthält „${hard}“`); return; }
       if (v.duplicate) { counts.duplicate++; note('DOPPELT', c.titleOriginal, c.url, v.reason); return; }
       if (v.verdict === 'ABGELEHNT') { counts.rejected++; note(v.verdict, c.titleOriginal, c.url, v.reason); return; }
       // Ohne belegtes Datum nie direkt nach Positiv.

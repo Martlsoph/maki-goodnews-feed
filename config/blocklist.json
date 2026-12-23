@@ -1,4 +1,5 @@
 {
+  "immer": ["klimawandel", "klimawandels", "klimakrise", "klimaveränderung", "klimaerwärmung", "erderwärmung", "climate change", "climate-change", "climate crisis", "climate breakdown", "global warming", "changement climatique", "changements climatiques", "réchauffement climatique", "crise climatique", "dérèglement climatique", "cambio climático", "cambios climáticos", "crisis climática", "calentamiento global", "mudança climática", "mudanças climáticas", "alterações climáticas", "crise climática", "aquecimento global", "気候変動", "地球温暖化", "气候变化", "氣候變遷", "全球变暖"],
   "de": [
     { "wort": "Impfung" }, { "wort": "Impfungen" }, { "wort": "Impfstoff" }, { "wort": "Impfstoffe" },
     { "wort": "geimpft" }, { "wort": "Vakzin" }, { "wort": "Tumor" }, { "wort": "Tumore" }, { "wort": "Tumoren" },
