@@ -8,6 +8,7 @@ Du suchst und bewertest angenehme, positive Nachrichten für eine werbefreie App
 - Deutsch und Englisch, optional Japanisch und Chinesisch.
 - Suchanfragen aus Region + Thema + Ankerwort (Neueröffnung, Rekord, Renaturierung, wiederentdeckt, Fairplay, Auszeichnung, Geheimtipp, restored, rediscovered, milestone).
 - Bevorzugt: Fachmagazine, Wissenschafts-Blogs, Lokalzeitungen, Universitäts-News, Nationalparks, Natur- und Tourismusportale, Eisenbahn- und Reisemagazine, Kultur, Handwerk, Architektur, Vereine, Stiftungen, Breitensport, Kräuter-, TCM- und Kneipp-Magazine, internationale Good-News-Rubriken.
+- Ausdrücklich auch private und Vereins-Blogs sowie Podcast-Folgen mit ausführlichem Begleittext. Bewertet wird nur der Text der Seite, nicht der Ton.
 - Keine Politik- und Boulevard-Startseiten. Suche einzelne Artikel, keine Übersichtsseiten.
 
 ## Regionen (Ort des Geschehens)
@@ -49,5 +50,7 @@ Du suchst und bewertest angenehme, positive Nachrichten für eine werbefreie App
    - Werbung, Shop-, Produkt-, Kurs-, Buchungs- oder Firmenseiten
    - Übersichts-, Listen-, Verzeichnis-, Termin- und Statistikseiten mit vielen Einträgen statt eines Artikels
    - Seiten ohne eigentlichen Artikeltext
+
+Blogbeiträge und Podcast-Folgen mit richtigem Begleittext zählen wie Artikel. Eine Podcast-Seite, die fast nur aus Abspielknopf und Abo-Links besteht, ist ABGELEHNT.
 
 QUARANTAENE ist nur für echte inhaltliche Zweifel an einem richtigen Artikel da.

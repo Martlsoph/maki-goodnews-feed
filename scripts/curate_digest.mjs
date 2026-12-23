@@ -52,10 +52,10 @@ export function searchTasks(plan, count, offset) {
 
 function searchRequest(model, system, task, maxUses, period, today) {
   const content = [
-    `Suche mit dem Websuche-Werkzeug nach einzelnen Artikeln mit guten Nachrichten, ${maxUses} verschiedene Suchanfragen.`,
+    `Suche mit dem Websuche-Werkzeug nach einzelnen Beiträgen mit guten Nachrichten, ${maxUses} verschiedene Suchanfragen: möglichst je eine für Nachrichtenartikel, Blogbeiträge und Podcast-Folgen.`,
     `Thema: ${task.topic.category} (${task.topic.hint}). Region: ${task.region.name}. Sprache: ${task.region.language}. Ankerwort als Anregung: ${task.anchor}.`,
     `Heute ist der ${today}. Zeitraum: ${period}. Nimm Monat und Jahr in die Suchanfragen auf, damit ältere Artikel wegbleiben.`,
-    'Suche redaktionelle Nachrichtenartikel, keine Shops, Kursangebote, Firmenseiten oder Übersichten.',
+    'Nur einzelne Beiträge mit richtigem Text (Podcasts mit Begleittext), keine Shops, Kursangebote, Firmenseiten oder Übersichten.',
     'Antworte danach nur mit dem Wort: fertig',
   ].join('\n');
   return {
