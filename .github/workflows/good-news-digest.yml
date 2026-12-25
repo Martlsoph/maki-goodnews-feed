@@ -1,20 +1,14 @@
 name: Gute Nachrichten
 
-# Sonntag und Mittwoch, je ein Termin plus zwei Ersatzstarts (GitHub startet unzuverlaessig).
+# Jeden Tag, ein Termin plus zwei Ersatzstarts (GitHub startet unzuverlaessig).
 # Das Skript beendet sich ohne API-Aufruf, wenn der letzte Lauf keine 20 Stunden her ist.
 on:
   schedule:
-    - cron: '7 10 * * 0'
+    - cron: '7 7 * * *'
       timezone: 'Europe/Berlin'
-    - cron: '7 13 * * 0'
+    - cron: '7 10 * * *'
       timezone: 'Europe/Berlin'
-    - cron: '7 17 * * 0'
-      timezone: 'Europe/Berlin'
-    - cron: '7 15 * * 3'
-      timezone: 'Europe/Berlin'
-    - cron: '7 18 * * 3'
-      timezone: 'Europe/Berlin'
-    - cron: '7 21 * * 3'
+    - cron: '7 14 * * *'
       timezone: 'Europe/Berlin'
   workflow_dispatch:
     inputs:

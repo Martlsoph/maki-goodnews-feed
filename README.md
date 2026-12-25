@@ -1,7 +1,7 @@
 # maki-goodnews-feed
 
 Recherche und Nachrichtenarchiv für die werbefreie Android-App MaKi.GOODNEWS.
-Zweimal pro Woche liest ein Skript über GitHub Actions sechs Feeds mit guten Nachrichten, bewertet die neuen Beiträge und speichert sie als JSON.
+Einmal am Tag liest ein Skript über GitHub Actions sechs Feeds mit guten Nachrichten, bewertet die neuen Beiträge und speichert sie als JSON.
 
 ## Dateien
 | Datei | Inhalt |
@@ -16,7 +16,7 @@ Zweimal pro Woche liest ein Skript über GitHub Actions sechs Feeds mit guten Na
 Es werden keine Artikeltexte und keine Bilder gespeichert. Adresse, Datum und Quelle kommen aus dem Code, nie vom Modell.
 
 ## Lauf
-- Automatisch Sonntag ab 10:07 und Mittwoch ab 15:07 Uhr (deutsche Zeit), mit je zwei Ersatzstarts.
+- Automatisch jeden Tag ab 7:07 Uhr (deutsche Zeit), mit zwei Ersatzstarts.
 - Der Zeitplan ist erst aktiv, wenn die Repo-Variable `GOODNEWS_AUTOMATIK` auf `an` steht.
 - Von Hand unter „Actions“: `mode` (`regular`, `rejudge`) und `dry_run`. **Jeder Start kostet Geld.**
 - Einziges Secret: `ANTHROPIC_API_KEY`. Nie in eine Datei schreiben.
