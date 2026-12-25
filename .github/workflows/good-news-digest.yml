@@ -19,9 +19,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'regular = Neues, backfill = seit Juni 2026, rejudge = Archiv neu prüfen'
+        description: 'regular = Neues aus den Feeds, rejudge = Archiv neu prüfen'
         type: choice
-        options: [regular, backfill, rejudge]
+        options: [regular, rejudge]
         default: regular
       dry_run:
         description: 'Nur testen, nichts speichern (kostet trotzdem Geld)'
@@ -53,7 +53,7 @@ jobs:
       - name: Tests
         run: node --test
 
-      - name: Suchen und bewerten
+      - name: Feeds lesen und bewerten
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MODE: ${{ inputs.mode || 'regular' }}
@@ -61,13 +61,7 @@ jobs:
           SCHEDULED: ${{ github.event_name == 'schedule' }}
         run: |
           set -e
-          if [ "$MODE" = "backfill" ]; then
-            for month in $(node scripts/curate_digest.mjs --list-months); do
-              echo "== $month =="
-              BACKFILL_MONTH="$month" node scripts/curate_digest.mjs
-              if [ "$DRY_RUN" != "true" ]; then bash scripts/commit.sh "Nachrichten $month"; fi
-            done
-          elif [ "$MODE" = "rejudge" ]; then
+          if [ "$MODE" = "rejudge" ]; then
             node scripts/rejudge.mjs
             if [ "$DRY_RUN" != "true" ]; then bash scripts/commit.sh "Alte Meldungen neu geprüft"; fi
           else

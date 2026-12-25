@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Sunny Skyz",
+    "url": "https://feeds.feedburner.com/SunnySkyz"
+  },
+  {
+    "name": "Good Good Good",
+    "url": "https://www.goodgoodgood.co/articles/rss.xml"
+  },
+  {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/feed"
+  },
+  {
+    "name": "Só Notícia Boa",
+    "url": "https://www.sonoticiaboa.com.br/feed"
+  },
+  {
+    "name": "Good News Magazin",
+    "url": "https://goodnews-magazin.de/feed"
+  },
+  {
+    "name": "Positive News",
+    "url": "https://www.positive.news/feed"
+  }
+]
