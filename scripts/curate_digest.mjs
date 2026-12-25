@@ -1,19 +1,18 @@
 #!/usr/bin/env node
-// Sucht, prüft und bewertet gute Nachrichten. Siehe README.md.
+// Liest die Feeds, prüft und bewertet gute Nachrichten. Siehe README.md.
 import { readFile, appendFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cleanUrl, urlId } from './lib/urls.mjs';
 import { compileBlocklist, blockedWord, alwaysBlockedWord } from './lib/blocklist.mjs';
 import { fetchPage, extractPage, decodeEntities } from './lib/page.mjs';
-import { createClient, searchHits, createCostMeter } from './lib/api.mjs';
+import { createClient, createCostMeter } from './lib/api.mjs';
+import { fetchFeed } from './lib/feed.mjs';
 import { loadArchive, saveArchive } from './lib/store.mjs';
 import { judgeRequest, parseJudgement } from './lib/judge.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const BACKFILL_START = '2026-06';
-const SEARCH_LIMIT = 40;          // harte Obergrenze je Lauf bzw. je Backfill-Monat
-const SEARCHES_PER_REQUEST = 3;
+const ARTICLE_LIMIT = 300;        // harte Obergrenze je Lauf, der Rest kommt beim nächsten dran
 const BATCH_SIZE = 8;
 const MAX_ATTEMPTS = 3;           // erster Versuch plus 2 Wiederholungen
 const MIN_TEXT = 300;             // weniger Zeichen: keine richtige Artikelseite
@@ -23,58 +22,30 @@ export function isDue(lastRun, now = new Date(), hours = 20) {
   return Number.isNaN(last) || now - last >= hours * 3600000;
 }
 
-export function backfillMonths(now = new Date()) {
-  const months = [];
-  for (let d = new Date(`${BACKFILL_START}-01T00:00:00Z`); d <= now; d.setUTCMonth(d.getUTCMonth() + 1)) {
-    months.push(d.toISOString().slice(0, 7));
-  }
-  return months;
-}
-
-export function oldestAllowed(mode, now = new Date()) {
-  if (mode === 'backfill') return `${BACKFILL_START}-01`;
+export function oldestAllowed(now = new Date()) {
   const d = new Date(now);
   d.setUTCMonth(d.getUTCMonth() - 6);
   return d.toISOString().slice(0, 10);
 }
 
-// Jede zweite Suche gilt Menschen im Alltag, die andere Hälfte den übrigen Themen. Alles wechselt von Lauf zu Lauf.
-export function searchTasks(plan, count, offset) {
-  const { everyday, topics, regions, anchors } = plan;
-  return Array.from({ length: count }, (_, i) => {
-    const n = offset + i;
-    const k = Math.floor(n / 2);
-    if (n % 2 === 0) {
-      return {
-        topic: { category: everyday.category, hint: everyday.hints[k % everyday.hints.length] },
-        region: regions[(k * 5 + Math.floor(k / everyday.hints.length)) % regions.length],
-        anchor: everyday.anchors[(k * 3) % everyday.anchors.length],
-      };
+// Nur die Feeds aus config/feeds.json, keine Websuche. Gibt neue Beiträge zurück.
+export async function readFeeds(feeds, { fetchFn = fetch, now = new Date(), log = console.log } = {}) {
+  const results = await Promise.all(feeds.map(async (feed) => {
+    try {
+      const items = await fetchFeed(feed.url, { fetchFn, now });
+      log(`Feed ${feed.name}: ${items.length} Einträge`);
+      return items.map((item) => ({ ...item, feed: feed.name }));
+    } catch (err) {
+      log(`Feed ${feed.name} fehlgeschlagen: ${err.message}`);
+      return null;
     }
-    return {
-      topic: topics[k % topics.length],
-      region: regions[(k * 3 + Math.floor(k / topics.length)) % regions.length],
-      anchor: anchors[(k * 7) % anchors.length],
-    };
-  });
-}
-
-function searchRequest(model, system, task, maxUses, period, today) {
-  const content = [
-    `Suche mit dem Websuche-Werkzeug nach einzelnen Beiträgen mit guten Nachrichten, ${maxUses} verschiedene Suchanfragen: möglichst je eine für Nachrichtenartikel, Blogbeiträge und Podcast-Folgen.`,
-    `Thema: ${task.topic.category} (${task.topic.hint}). Region: ${task.region.name}. Sprache: ${task.region.language}. Ankerwort als Anregung: ${task.anchor}.`,
-    `Heute ist der ${today}. Zeitraum: ${period}. Nimm Monat und Jahr in die Suchanfragen auf, damit ältere Artikel wegbleiben.`,
-    'Nur einzelne Beiträge mit richtigem Text (Podcasts mit Begleittext), keine Shops, Kursangebote, Firmenseiten oder Übersichten.',
-    'Antworte danach nur mit dem Wort: fertig',
-  ].join('\n');
-  return {
-    model,
-    max_tokens: 4000,
-    system,
-    messages: [{ role: 'user', content }],
-    tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: maxUses }],
-    output_config: { effort: 'low' },
-  };
+  }));
+  if (results.every((r) => r === null)) throw new Error('Kein einziger Feed war erreichbar. Stand bleibt unverändert.');
+  // Abwechselnd aus den Feeds, damit bei der Obergrenze keiner leer ausgeht.
+  const lists = results.filter(Boolean);
+  const out = [];
+  for (let i = 0; lists.some((l) => i < l.length); i++) for (const l of lists) if (l[i]) out.push(l[i]);
+  return out;
 }
 
 async function inChunks(items, size, fn) {
@@ -83,12 +54,11 @@ async function inChunks(items, size, fn) {
   return out;
 }
 
-export async function runDigest({ mode = 'regular', month, dryRun = false, maxSearches = SEARCH_LIMIT, models, dataDir, config, prompt, apiKey, apiFetch = fetch, pageFetch = fetch, now = new Date(), log = console.log, wait, save = saveArchive }) {
+export async function runDigest({ dryRun = false, model, dataDir, config, prompt, apiKey, apiFetch = fetch, pageFetch = fetch, feedFetch = pageFetch, now = new Date(), log = console.log, wait, save = saveArchive }) {
   const archive = await loadArchive(dataDir);
   const lists = compileBlocklist(config.blocklist);
   const meter = createCostMeter(config.prices);
   const client = createClient({ apiKey, fetchFn: apiFetch, wait, onUsage: meter.add });
-  const budget = Math.max(0, Math.min(Number(maxSearches) || SEARCH_LIMIT, SEARCH_LIMIT));
   const known = new Set([...archive.positive, ...archive.quarantine].map((e) => e.id));
   const counts = { hits: 0, candidates: 0, positive: 0, quarantine: 0, rejected: 0, duplicate: 0, filtered: 0, empty: 0, tooOld: 0, unreachable: 0, gone: 0, failed: 0 };
   const report = [];
@@ -97,39 +67,16 @@ export async function runDigest({ mode = 'regular', month, dryRun = false, maxSe
   const tried = (id) => { archive.seen[id] = (archive.seen[id] ?? 0) + 1; };
   const isKnown = (id) => known.has(id) || archive.seen[id] === 0 || archive.seen[id] >= MAX_ATTEMPTS;
 
-  // 1. Suchen
-  const period = mode === 'backfill' ? `veröffentlicht im Monat ${month}` : 'neu veröffentlicht in den letzten 6 Wochen';
-  const offset = mode === 'backfill' ? backfillMonths(now).indexOf(month) * 14 : Math.floor(now.getTime() / (3.5 * 86400000)) * 14;
-  const tasks = searchTasks(config.plan, Math.ceil(budget / SEARCHES_PER_REQUEST), Math.max(0, offset));
+  // 1. Feeds lesen
   const found = new Map();
-  let reserved = 0;
-  let searchFailures = 0;
-  for (const task of tasks) {
-    const maxUses = Math.min(SEARCHES_PER_REQUEST, budget - reserved);
-    if (maxUses <= 0) break;
-    reserved += maxUses;
-    let result;
-    try {
-      result = await client.run(searchRequest(models.search, prompt, task, maxUses, period, now.toISOString().slice(0, 10)));
-    } catch (err) {
-      if (err.fatal) throw err;
-      searchFailures++;
-      log(`Suche fehlgeschlagen: ${err.message}`);
-      continue;
-    }
-    const { hits, errors } = searchHits(result.content);
-    if (errors.length) log(`Suchfehler in der Antwort: ${errors.join(', ')}`);
-    if (!hits.length) searchFailures++;
-    for (const hit of hits) {
-      // 2. Dubletten
-      const url = cleanUrl(hit.url);
-      const id = url && urlId(url);
-      if (!id) continue;
-      if (isKnown(id) || found.has(id)) continue;
-      found.set(id, { id, url, titleOriginal: decodeEntities(hit.title).trim() });
-    }
+  for (const item of await readFeeds(config.feeds, { fetchFn: feedFetch, now, log })) {
+    // 2. Dubletten
+    const url = cleanUrl(item.url);
+    const id = url && urlId(url);
+    if (!id || isKnown(id) || found.has(id)) continue;
+    if (found.size >= ARTICLE_LIMIT) break;
+    found.set(id, { id, url, titleOriginal: item.title, feed: item });
   }
-  if (tasks.length && searchFailures === tasks.length) throw new Error('Keine einzige Suche hat Treffer geliefert. Stand bleibt unverändert.');
   counts.hits = found.size;
 
   // 3. Vorfilter Titel
@@ -143,20 +90,24 @@ export async function runDigest({ mode = 'regular', month, dryRun = false, maxSe
   }
 
   // 4.–6. Seite abrufen, Datum lesen, Vorfilter Beschreibung
-  const oldest = oldestAllowed(mode, now);
+  const oldest = oldestAllowed(now);
   const pages = await inChunks(open, 5, async (c) => [c, await fetchPage(c.url, { fetchFn: pageFetch })]);
   const candidates = [];
   for (const [c, page] of pages) {
     if (page.status === 'gone' || page.status === 'skip') { counts.gone++; done(c.id); continue; }
     if (page.status === 'retry') { counts.unreachable++; tried(c.id); continue; }
     const info = extractPage(page.html, c.url, now);
+    // Was der Seite fehlt, liefert der Feed: Datum, Beschreibung, Text.
+    info.date ??= c.feed.date;
+    info.description ||= c.feed.description;
+    if (info.text.length < MIN_TEXT && c.feed.text.length >= MIN_TEXT) info.text = info.fullText = c.feed.text.slice(0, 2000);
     if (info.date && info.date.value.slice(0, 10) < oldest) { counts.tooOld++; done(c.id); continue; }
     const word = blockedWord(lists, info.description, info.lang);
     if (word) { counts.filtered++; done(c.id); note('GEFILTERT', c.titleOriginal, c.url, `Beschreibung enthält „${word}“`); continue; }
     if (info.text.length < MIN_TEXT) { counts.empty++; done(c.id); note('GEFILTERT', c.titleOriginal, c.url, 'Seite ohne Artikeltext'); continue; }
-    const hard = alwaysBlockedWord(lists, info.fullText);
+    const hard = alwaysBlockedWord(lists, info.fullText, c.feed.text);
     if (hard) { counts.filtered++; done(c.id); note('GEFILTERT', c.titleOriginal, c.url, `Artikel enthält „${hard}“`); continue; }
-    candidates.push({ ...c, ...info });
+    candidates.push({ ...c, ...info, feed: undefined });
   }
   counts.candidates = candidates.length;
 
@@ -171,7 +122,7 @@ export async function runDigest({ mode = 'regular', month, dryRun = false, maxSe
     batches++;
     let verdicts;
     try {
-      verdicts = parseJudgement(await client.run(judgeRequest(models.judge, prompt, batch, knownTitles)), batch.length);
+      verdicts = parseJudgement(await client.run(judgeRequest(model, prompt, batch, knownTitles)), batch.length);
     } catch (err) {
       if (err.fatal) throw err;
       badBatches++;
@@ -217,41 +168,32 @@ export async function runDigest({ mode = 'regular', month, dryRun = false, maxSe
   // 9. Speichern
   const cost = { ...meter.total, usd: Number(meter.total.usd.toFixed(4)) };
   if (!dryRun) {
-    archive.last_run = { finished_at: now.toISOString(), mode, ...(month && { month }), counts, cost };
+    archive.last_run = { finished_at: now.toISOString(), mode: 'feeds', counts, cost };
     await save(dataDir, archive);
   }
   log(`Ergebnis: ${JSON.stringify(counts)}`);
-  log(`Suchen: ${cost.searches}, Tokens: ${cost.inputTokens} rein / ${cost.outputTokens} raus, geschätzte Kosten: ${cost.usd} US-Dollar${cost.unknownModel ? ' (ohne Token-Preise, Modell fehlt in config/prices.json)' : ''}`);
+  log(`Tokens: ${cost.inputTokens} rein / ${cost.outputTokens} raus, geschätzte Kosten: ${cost.usd} US-Dollar${cost.unknownModel ? ' (ohne Token-Preise, Modell fehlt in config/prices.json)' : ''}`);
   return { counts, cost, report };
 }
 
 export async function loadConfig(root = ROOT) {
   const json = async (name) => JSON.parse(await readFile(join(root, 'config', name), 'utf8'));
-  return { blocklist: await json('blocklist.json'), prices: await json('prices.json'), plan: await json('search_plan.json') };
+  return { blocklist: await json('blocklist.json'), prices: await json('prices.json'), feeds: await json('feeds.json') };
 }
 
 const reportLines = (report) => report.map((r) => `- **${r.verdict}** [${r.title.replace(/[[\]<>]/g, ' ')}](${r.url.replace(/\)/g, '%29')}): ${r.reason}`);
 
 async function main() {
   const env = process.env;
-  const args = process.argv.slice(2);
-  if (args.includes('--list-months')) return console.log(backfillMonths().join(' '));
-  const mode = env.MODE || 'regular';
-  if (!['regular', 'backfill'].includes(mode)) throw new Error(`Unbekannter MODE: ${mode}`);
   const dryRun = env.DRY_RUN === 'true';
-  const month = mode === 'backfill' ? env.BACKFILL_MONTH : undefined;
-  if (mode === 'backfill' && !backfillMonths().includes(month)) throw new Error('BACKFILL_MONTH fehlt oder liegt außerhalb des Zeitraums.');
   const dataDir = join(ROOT, 'archive');
   if (env.SCHEDULED === 'true' && !isDue((await loadArchive(dataDir)).last_run)) {
     return console.log('Letzter erfolgreicher Lauf ist keine 20 Stunden her. Nichts zu tun.');
   }
   if (!env.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY fehlt.');
   const { report } = await runDigest({
-    mode,
-    month,
     dryRun,
-    maxSearches: env.MAX_SEARCHES,
-    models: { search: env.MODEL_SEARCH || 'claude-haiku-5-5', judge: env.MODEL_JUDGE || 'claude-haiku-5-5' },
+    model: env.MODEL_JUDGE || 'claude-haiku-5-5',
     dataDir,
     config: await loadConfig(),
     prompt: await readFile(join(ROOT, 'prompts', 'good_news_research.md'), 'utf8'),

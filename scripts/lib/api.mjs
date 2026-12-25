@@ -50,18 +50,6 @@ export function createClient({ apiKey, fetchFn = fetch, wait = sleep, onUsage = 
   return { run };
 }
 
-// Adresse und Titel nur aus web_search_result, nie aus dem Text des Modells.
-export function searchHits(content) {
-  const hits = [];
-  const errors = [];
-  for (const block of content) {
-    if (block.type !== 'web_search_tool_result') continue;
-    if (!Array.isArray(block.content)) errors.push(block.content?.error_code ?? 'unknown');
-    else for (const r of block.content) if (r.type === 'web_search_result') hits.push({ url: r.url, title: r.title ?? '' });
-  }
-  return { hits, errors };
-}
-
 export function createCostMeter(prices) {
   const total = { requests: 0, searches: 0, inputTokens: 0, outputTokens: 0, usd: 0, unknownModel: false };
   return {

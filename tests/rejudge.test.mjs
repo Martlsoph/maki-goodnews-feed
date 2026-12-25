@@ -4,16 +4,8 @@ import { mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { rejudge } from '../scripts/rejudge.mjs';
-import { searchTasks, loadConfig } from '../scripts/curate_digest.mjs';
+import { loadConfig } from '../scripts/curate_digest.mjs';
 import { loadArchive, saveArchive } from '../scripts/lib/store.mjs';
-
-test('Jede zweite Suche gilt dem Alltag, Natur bleibt selten', async () => {
-  const { plan } = await loadConfig();
-  const tasks = searchTasks(plan, 14, 140);
-  assert.equal(tasks.filter((t) => t.topic.category === 'gemeinschaft').length, 7);
-  assert.ok(tasks.filter((t) => t.topic.category === 'natur').length <= 1);
-  assert.ok(tasks.every((t) => t.region && t.anchor && t.topic.hint));
-});
 
 test('Nachprüfung entfernt und stuft herab, aber nie hoch', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'gn-'));
