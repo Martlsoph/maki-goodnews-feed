@@ -2158,5 +2158,50 @@
     "verdict": "QUARANTAENE",
     "verdict_reason": "Die Unterstützung aus der Nachbarschaft ist ein gutes Ereignis, aber der Artikel enthält auch einen gemischten Ton über Rassismus und Segregation.",
     "found_at": "2026-12-25T10:07:14Z"
+  },
+  {
+    "id": "e367e0b1d142083659b86c6f6f765ccfadb9a757de9b28ce705f1f37eaaa439f",
+    "title": "Umgebauter Krankenwagen bringt Spielzeug zu bedürftigen Familien",
+    "title_original": "Gearheads Roll into Community Toy Drive in a Sleigh Built from Converted Ford Ambulance (WATCH)",
+    "summary": "Ein Unternehmen verwandelte einen alten Krankenwagen in einen weihnachtlichen Schlitten und verteilte damit Geschenke an Familien in Not. Die Aktion half einem lokalen Hilfsprogramm, Wünsche zu erfüllen. Der Text enthält jedoch deutliche Firmenwerbung.",
+    "category": "gemeinschaft",
+    "region": "USA",
+    "published_at": "2026-12-25T19:00:31Z",
+    "published_time_known": true,
+    "source_name": "Good News Network",
+    "source_url": "https://www.goodnewsnetwork.org/gearheads-roll-into-community-toy-drive-in-a-sleigh-built-from-converted-ford-ambulance-watch/",
+    "verdict": "QUARANTAENE",
+    "verdict_reason": "Die Geschenkaktion ist gut, doch der Beitrag wirkt zugleich wie Eigenwerbung eines Unternehmens.",
+    "found_at": "2026-12-26T12:52:07Z"
+  },
+  {
+    "id": "85a57c011f1fde65c782f10c5e6628d730f1a0f967f7737ce60898b402721ecc",
+    "title": "Spendenaktion ermöglicht Rentner den Ruhestand",
+    "title_original": "‘Christmas Miracle’ Arrives as Viral Video Helps 81-Year-Old Finally Retire",
+    "summary": "Der 81-jährige Paul McCarthy hatte jahrelang Rasen gemäht, um sich und seine kranke Frau zu versorgen. Nach einem Video sammelten Menschen weltweit fast 670.000 Dollar, sodass er endlich in Rente gehen konnte. Er half dabei weiterhin Nachbarn ohne Bezahlung.",
+    "category": "gemeinschaft",
+    "region": "Melbourne, Australien",
+    "published_at": "2026-12-25T13:00:43Z",
+    "published_time_known": true,
+    "source_name": "Good News Network",
+    "source_url": "https://www.goodnewsnetwork.org/christmas-miracle-81-year-old-retire/",
+    "verdict": "QUARANTAENE",
+    "verdict_reason": "Die Hilfe ist konkret und gut, doch die Krankheit der Ehefrau und die Spendensumme machen den Beitrag grenzwertig.",
+    "found_at": "2026-12-26T12:52:07Z"
+  },
+  {
+    "id": "3b3e6a9a7ccace88116b14df230a176a6c70495239bd5ac2b8fa0b8c83fcd8d8",
+    "title": "Nachbar mäht Rasen kostenlos für Familie eines Soldaten",
+    "title_original": "He Learned A Woman’s Husband Was Deployed Overseas, So He Offered To Take Care Of Her Yard For Free Until He Returns",
+    "summary": "Ethan Horne aus Pennsylvania bot an, während des Einsatzes von Britneys Ehemann den Rasen zu mähen und im Winter Schnee zu räumen. Die Familie mit zwei kleinen Kindern erhält dadurch spürbare Entlastung. Die Kinder helfen dabei sogar mit.",
+    "category": "gemeinschaft",
+    "region": "Butler County, Pennsylvania, USA",
+    "published_at": "2026-11-23T13:00:00Z",
+    "published_time_known": true,
+    "source_name": "Sunny Skyz",
+    "source_url": "https://www.sunnyskyz.com/good-news/6362/He-Learned-A-Womanand-039-s-Husband-Was-Deployed-Overseas-So-He-Offered-To-Take-Care-Of-Her-Yard-For-Free-Until-He-Returns",
+    "verdict": "QUARANTAENE",
+    "verdict_reason": "Die Nachbarschaftshilfe ist schön, doch der Bezug zu einem militärischen Einsatz verlangt eine Prüfung.",
+    "found_at": "2026-12-26T12:52:07Z"
   }
 ]

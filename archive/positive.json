@@ -1708,5 +1708,35 @@
     "verdict": "POSITIV",
     "verdict_reason": "Die Entdeckung neuer Arten ist klar belegt und bereits abgeschlossen, ohne Ausschluss.",
     "found_at": "2026-12-25T10:07:14Z"
+  },
+  {
+    "id": "2e4bf9e1e61ee10705bf66feba2ee1d0c6b18addc66c379de25a719ce7627858",
+    "title": "Chef umarmt jungen Kellner nach verschüttetem Getränk",
+    "title_original": "Jovem derruba bandeja de bebida em cliente e reação da equipe emociona; vídeo",
+    "summary": "In einer Hamburgeria in Rio de Janeiro schüttete ein junger Mitarbeiter versehentlich Bier über einen Gast. Statt eines Tadels bekam er von Chefin und Kollegen Trost und Zuspruch, was ein Video mit Millionen Aufrufen zeigte. Der Gast ging danach ohne Probleme.",
+    "category": "gemeinschaft",
+    "region": "Rio de Janeiro, Brasilien",
+    "published_at": "2026-12-26T09:31:42Z",
+    "published_time_known": true,
+    "source_name": "Só Notícia Boa",
+    "source_url": "https://www.sonoticiaboa.com.br/2026/12/26/garcom-derruba-bebida-cliente-equipe-emociona",
+    "verdict": "POSITIV",
+    "verdict_reason": "Ein Team stellt sich klar hinter einen jungen Mitarbeiter, und das Ereignis ist belegt.",
+    "found_at": "2026-12-26T12:52:07Z"
+  },
+  {
+    "id": "208ba3b5b6118683658c1efd7aca3aaf4a203d6c4dbeb8f15cd044653a0a14bc",
+    "title": "17-Jähriger sammelt seit zehn Jahren Winterkleidung für Bedürftige",
+    "title_original": "17-Year-Old ‘Sock Kid’ Collects and Donates More than 20,000 Winter Items Over 10 Years",
+    "summary": "Aiden Silverton begann als Siebenjähriger, Socken für einen Obdachlosen zu sammeln. In zehn Jahren kamen über 20.000 Winterartikel zusammen, die Suppenküchen und Schulen erreichten. Eine Spenderin gab später selbst Lebensmittel zurück an die Hilfsstelle.",
+    "category": "gemeinschaft",
+    "region": "Fort Thomas, Kentucky, USA",
+    "published_at": "2026-12-25T14:00:48Z",
+    "published_time_known": true,
+    "source_name": "Good News Network",
+    "source_url": "https://www.goodnewsnetwork.org/sock-kid-aiden-silverton-20836-winter-items/",
+    "verdict": "POSITIV",
+    "verdict_reason": "Ein Jugendlicher hat über Jahre konkret Menschen geholfen, und das Ergebnis ist belegt.",
+    "found_at": "2026-12-26T12:52:07Z"
   }
 ]
