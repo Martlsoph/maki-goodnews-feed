@@ -1738,5 +1738,35 @@
     "verdict": "POSITIV",
     "verdict_reason": "Ein Jugendlicher hat über Jahre konkret Menschen geholfen, und das Ergebnis ist belegt.",
     "found_at": "2026-12-26T12:52:07Z"
+  },
+  {
+    "id": "f65cfeee577a9026e97a129f5c16bfdbb631caea1ac9837e4bce9f189165ac3c",
+    "title": "Pilot hält Baby während eines Fluges",
+    "title_original": "Pilot Holds Mom’s Baby During Flight, Giving Her an Unexpected Christmas Miracle",
+    "summary": "Eine erschöpfte Mutter mit zwei kleinen Kindern erhielt auf einem verspäteten Flug unerwartete Hilfe von einem Piloten, der nicht im Dienst war. Er blieb an ihrer Seite, half beim Gepäck und machte seine Pilotenjacke zu einem warmen Bett für das Kleinkind.",
+    "category": "gemeinschaft",
+    "region": "USA",
+    "published_at": "2026-12-26T13:00:00Z",
+    "published_time_known": true,
+    "source_name": "Sunny Skyz",
+    "source_url": "https://www.sunnyskyz.com/good-news/6385/Pilot-Holds-Momand-039-s-Baby-During-Flight-Giving-Her-an-Unexpected-Christmas-Miracle",
+    "verdict": "POSITIV",
+    "verdict_reason": "Ein Mensch hat einer Familie in einer schwierigen Lage konkret geholfen, ohne dass ein Ausschluss greift.",
+    "found_at": "2026-12-27T13:02:24Z"
+  },
+  {
+    "id": "9e6a5fef68a2860121fdb3a7f31fcc40fa7dbcaee7c834b5138af6cff9643197",
+    "title": "Jugendliche verteilen Wasser an Straßenhunde in Rio",
+    "title_original": "No calor do Rio, jovens saem às ruas com água gelada para matar a sede de cachorros; vídeo",
+    "summary": "In Rio de Janeiro bringen junge Leute bei großer Hitze gekühltes Wasser zu Hunden, die kein Zuhause haben. Ihr Video hat auf Instagram schnell viele Menschen erreicht. Die Aktion zeigt, wie wenig Aufwand reicht, um Tieren auf der Straße zu helfen.",
+    "category": "gemeinschaft",
+    "region": "Rio de Janeiro, Brasilien",
+    "published_at": "2026-12-26T11:27:30Z",
+    "published_time_known": true,
+    "source_name": "Só Notícia Boa",
+    "source_url": "https://www.sonoticiaboa.com.br/2026/12/26/jovens-agua-gelada-cachorros-rua-calor-rio",
+    "verdict": "POSITIV",
+    "verdict_reason": "Eine konkrete Hilfsaktion für Straßentiere ist bereits geschehen und belegt, ohne Ausschluss.",
+    "found_at": "2026-12-27T13:02:24Z"
   }
 ]
