@@ -2203,5 +2203,20 @@
     "verdict": "QUARANTAENE",
     "verdict_reason": "Die Nachbarschaftshilfe ist schön, doch der Bezug zu einem militärischen Einsatz verlangt eine Prüfung.",
     "found_at": "2026-12-26T12:52:07Z"
+  },
+  {
+    "id": "6a892730baa316abb7292a0f53d8c9226025ebcc1c3702e4d3a0dc987d13254d",
+    "title": "Verborgene Flüsse unter London sollen wieder ans Licht",
+    "title_original": "Lost Rivers Buried Beneath London Are Being Brought into the Sunlight Once Again",
+    "summary": "Ein früher unter der Erde verschwundener Bach wurde bereits 2016 bei den Firs Farm Wetlands wieder an die Oberfläche geholt und dient heute als Lebensraum für Tiere und Hochwasserschutz. Die Stadtverwaltung plant nun, weitere verborgene Wasserläufe zu öffnen, wobei noch keine konkreten Entscheidungen getroffen wurden.",
+    "category": "natur",
+    "region": "London, Vereinigtes Königreich",
+    "published_at": "2026-12-28T12:30:19Z",
+    "published_time_known": true,
+    "source_name": "Good News Network",
+    "source_url": "https://www.goodnewsnetwork.org/lost-rivers-buried-beneath-london-are-being-brought-into-the-sunlight-once-again/",
+    "verdict": "QUARANTAENE",
+    "verdict_reason": "Die bereits gelungene Renaturierung ist gut, der Ausblick auf weitere Projekte ist aber nur ein Plan ohne feste Zusage.",
+    "found_at": "2026-12-28T16:24:02Z"
   }
 ]
