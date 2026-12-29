@@ -1888,5 +1888,35 @@
     "verdict": "POSITIV",
     "verdict_reason": "Zwei Jugendliche haben aus Ehrlichkeit einem Geschäft geholfen, und die Dankbarkeit der Ladenbetreiber ist belegt.",
     "found_at": "2026-12-28T16:24:02Z"
+  },
+  {
+    "id": "1614abfeca0ae68225f7b53aa9f674739c468a0eab6311ebc62b840deb9074fb",
+    "title": "Traditionsrestaurant wird als Mahjong-Club neu eröffnet",
+    "title_original": "A beloved Chinatown noodle house closed its doors ahead of its 100-year anniversary. It was revived as a mahjong club",
+    "summary": "Das seit fast einem Jahrhundert beliebte Nudelhaus Mee Heng Low in der Chinatown von San Luis Obispo musste schließen. Zwei Nachbarinnen kauften das Gebäude und eröffneten es als geselligen Mahjong-Club wieder, mit Gästen, Wein und wechselnden Gastköchen. Die Familie Gin gab dafür ihren Segen, damit der Ort ein lebendiges Treffen bleibt.",
+    "category": "gemeinschaft",
+    "region": "San Luis Obispo, Kalifornien, USA",
+    "published_at": "2026-12-28T22:03:00Z",
+    "published_time_known": true,
+    "source_name": "Good Good Good",
+    "source_url": "https://www.goodgoodgood.co/articles/chinese-noodle-house-mahjong-club",
+    "verdict": "POSITIV",
+    "verdict_reason": "Ein beliebter Treffpunkt wurde im November gerettet und wieder eröffnet, belegt durch den Artikel.",
+    "found_at": "2026-12-29T14:54:38Z"
+  },
+  {
+    "id": "b7d1582532ecb507a18782abfe95575164f38d711b16ff110cc048deaa92a02c",
+    "title": "Ehefrau bringt Weihnachtsessen in den Bus ihres Mannes",
+    "title_original": "Esposa leva ceia de Natal para marido que trabalhava no ônibus e vídeo viraliza",
+    "summary": "Eine Pädagogin brachte ihrem Mann, der in der Weihnachtsnacht Dienst im Bus hatte, eine festliche Mahlzeit direkt an seinen Arbeitsplatz. Das liebevolle Video wurde im Internet viel geteilt und bewegte viele Menschen. Es zeigt, wie Nähe auch an Feiertagen gelingen kann.",
+    "category": "gemeinschaft",
+    "region": "São Paulo, Brasilien",
+    "published_at": "2026-12-29T07:42:20Z",
+    "published_time_known": true,
+    "source_name": "Só Notícia Boa",
+    "source_url": "https://www.sonoticiaboa.com.br/2026/12/29/esposa-ceia-natal-onibus-marido-motorista",
+    "verdict": "POSITIV",
+    "verdict_reason": "Eine berührende menschliche Geste, die klar belegt und bereits geschehen ist, ohne Ausschlussgründe.",
+    "found_at": "2026-12-29T14:54:38Z"
   }
 ]

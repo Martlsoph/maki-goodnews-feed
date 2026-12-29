@@ -1,14 +1,14 @@
 {
-  "finished_at": "2026-12-28T16:24:02.009Z",
+  "finished_at": "2026-12-29T14:54:38.995Z",
   "mode": "feeds",
   "counts": {
-    "hits": 20,
-    "candidates": 19,
-    "positive": 8,
+    "hits": 14,
+    "candidates": 14,
+    "positive": 2,
     "quarantine": 1,
-    "rejected": 8,
-    "duplicate": 2,
-    "filtered": 1,
+    "rejected": 10,
+    "duplicate": 1,
+    "filtered": 0,
     "empty": 0,
     "tooOld": 0,
     "unreachable": 0,
@@ -16,11 +16,11 @@
     "failed": 0
   },
   "cost": {
-    "requests": 3,
+    "requests": 2,
     "searches": 0,
-    "inputTokens": 36571,
-    "outputTokens": 7116,
-    "usd": 0.0072,
+    "inputTokens": 25548,
+    "outputTokens": 4878,
+    "usd": 0.005,
     "unknownModel": false
   }
 }

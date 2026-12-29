@@ -2218,5 +2218,20 @@
     "verdict": "QUARANTAENE",
     "verdict_reason": "Die bereits gelungene Renaturierung ist gut, der Ausblick auf weitere Projekte ist aber nur ein Plan ohne feste Zusage.",
     "found_at": "2026-12-28T16:24:02Z"
+  },
+  {
+    "id": "b27c646d106b63f0941383d5a0ce537b02bc244b3c5395aac0eb7cb7fc037afb",
+    "title": "Hund Heleno findet nach mehreren Rückgaben ein dauerhaftes Zuhause",
+    "title_original": "Cachorrinho Heleno, devolvido 3 vezes, é adotado e já passou o Natal com a nova família",
+    "summary": "Der anderthalbjährige Hund Heleno wurde in São José do Rio Preto dreimal zurückgebracht, weil er sehr verspielt war. Nun hat ihn ein Paar adoptiert und er hat bereits Weihnachten in seinem neuen Zuhause verbracht. Der Artikel erwähnt auch seine frühere Rettung nach einem Unfall.",
+    "category": "gemeinschaft",
+    "region": "São José do Rio Preto, São Paulo, Brasilien",
+    "published_at": "2026-12-29T09:31:09Z",
+    "published_time_known": true,
+    "source_name": "Só Notícia Boa",
+    "source_url": "https://www.sonoticiaboa.com.br/2026/12/29/cachorrinho-heleno-adotado-devolvido-tres-vezes-ganha-familia",
+    "verdict": "QUARANTAENE",
+    "verdict_reason": "Die Adoption ist eine gute Nachricht, der Bezug zu einem früheren Unfall mit einem verletzten Tier macht sie aber grenzwertig.",
+    "found_at": "2026-12-29T14:54:38Z"
   }
 ]
