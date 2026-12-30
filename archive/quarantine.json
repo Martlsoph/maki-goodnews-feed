@@ -2233,5 +2233,35 @@
     "verdict": "QUARANTAENE",
     "verdict_reason": "Die Adoption ist eine gute Nachricht, der Bezug zu einem früheren Unfall mit einem verletzten Tier macht sie aber grenzwertig.",
     "found_at": "2026-12-29T14:54:38Z"
+  },
+  {
+    "id": "483bb304d87730f731234bfa4717e3cbb0fbd190e436fb7833ae38d62e5c2f86",
+    "title": "Polizist begleitet ältere Nachbarin zum Einkaufen",
+    "title_original": "Police Officer Goes Above and Beyond to Help Elderly Woman With Dementia Get Her Groceries",
+    "summary": "In Torrance in Kalifornien hat ein Polizist eine ältere Frau, die auf einer belebten Straße unterwegs war, sicher nach Hause gebracht. Er half ihr beim Einkaufen und fuhr sie anschließend zurück. Ein Nachbar lobte sein Verhalten öffentlich, und ein lokaler Sender besuchte die beiden später erneut.",
+    "category": "gemeinschaft",
+    "region": "Torrance, Kalifornien, USA",
+    "published_at": "2026-12-29T13:00:00Z",
+    "published_time_known": true,
+    "source_name": "Sunny Skyz",
+    "source_url": "https://www.sunnyskyz.com/good-news/6387/Police-Officer-Goes-Above-and-Beyond-to-Help-Elderly-Woman-With-Dementia-Get-Her-Groceries",
+    "verdict": "QUARANTAENE",
+    "verdict_reason": "Eine gute Tat im Alltag, der Hinweis auf Demenz und Alzheimer im Hintergrund wirft aber einen gesundheitlichen Bezug auf.",
+    "found_at": "2026-12-30T14:07:54Z"
+  },
+  {
+    "id": "48e3e2682b300fd642f49af13b359215e816c3c9104e22d9b2552aa32c9b9674",
+    "title": "Entwaldung in Brasilien erreicht Tiefstand",
+    "title_original": "Deforestation in Two of Brazil’s Critical Ecosystems Slows to Lowest Level on Record in 2026",
+    "summary": "Brasilien meldet die geringste Entwaldung im Amazonas-Regenwald und in der Cerrado-Savanne seit Beginn der Messungen. Gleichzeitig wachsen die Flächen, auf denen Wälder wiederhergestellt werden. Satellitendaten des nationalen Weltraumforschungsinstituts stützen diese Entwicklung.",
+    "category": "natur",
+    "region": "Brasilien",
+    "published_at": "2026-12-30T14:00:39Z",
+    "published_time_known": true,
+    "source_name": "Good News Network",
+    "source_url": "https://www.goodnewsnetwork.org/record-low-deforestation-in-2026-seen-in-not-just-the-amazon-but-another-critical-ecosystem/",
+    "verdict": "QUARANTAENE",
+    "verdict_reason": "Die gute Nachricht ist belegt, doch der Artikel erwähnt am Ende eine nicht vollständig lesbare Auszeichnung für eine Initiative, die einen Preisbezug haben könnte.",
+    "found_at": "2026-12-30T14:07:54Z"
   }
 ]
