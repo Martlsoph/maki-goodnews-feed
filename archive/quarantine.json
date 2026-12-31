@@ -2263,5 +2263,50 @@
     "verdict": "QUARANTAENE",
     "verdict_reason": "Die gute Nachricht ist belegt, doch der Artikel erwähnt am Ende eine nicht vollständig lesbare Auszeichnung für eine Initiative, die einen Preisbezug haben könnte.",
     "found_at": "2026-12-30T14:07:54Z"
+  },
+  {
+    "id": "1bcc573109214e2ef076d669b5361ad99626b899bdf2359ad0bbb34528a7fe11",
+    "title": "Mann rettet ertrinkenden Angler aus eiskaltem See",
+    "title_original": "Man Spots Drowning Fisherman as Boat Circles Unmanned, Then Makes Daring Rescue",
+    "summary": "In Hartsville, South Carolina, hat ein Mann nach einem Anruf seiner Verlobten einen Angler aus dem eiskalten Wasser geholt, nachdem dessen Boot ohne Besatzung im Kreis trieb. Dank seiner Wassererfahrung aus dem Militärdienst gelang die Rettung beim ersten Versuch, und Helfer brachten den Mann sicher an Land.",
+    "category": "gemeinschaft",
+    "region": "Hartsville, South Carolina, USA",
+    "published_at": "2026-12-30T13:00:00Z",
+    "published_time_known": true,
+    "source_name": "Sunny Skyz",
+    "source_url": "https://www.sunnyskyz.com/good-news/6388/Man-Spots-Drowning-Fisherman-as-Boat-Circles-Unmanned-Then-Makes-Daring-Rescue",
+    "verdict": "QUARANTAENE",
+    "verdict_reason": "Eine gelungene Rettung, die aber mit einem Sturz ins Wasser und einem erschöpften Verletzten zusammenhängt und deshalb grenzwertig ist.",
+    "found_at": "2026-12-31T14:21:33Z"
+  },
+  {
+    "id": "d7461004fddbaefa01d6976add174652fe083e2a8759f3defcf729324889b279",
+    "title": "Bäume nehmen heute mehr Kohlenstoff auf als vor einem Jahrhundert",
+    "title_original": "Trees Are Absorbing 25% More Carbon Now Than a Century Ago, 100-year Analysis Shows",
+    "summary": "Eine internationale Studie mit Baumringdaten aus rund 500 Wäldern zeigt, dass Bäume seit 1901 effizienter Photosynthese betreiben. Die Forschenden sehen darin Hinweise, dass Wälder stärker auf den Anstieg des Kohlendioxids reagieren als bisher gedacht.",
+    "category": "wissenschaft",
+    "region": "Weltweit (Forschung von der Oregon State University, USA)",
+    "published_at": "2026-12-31T14:00:15Z",
+    "published_time_known": true,
+    "source_name": "Good News Network",
+    "source_url": "https://www.goodnewsnetwork.org/trees-are-absorbing-25-more-carbon-now-than-a-century-ago-100-year-analysis-shows/",
+    "verdict": "QUARANTAENE",
+    "verdict_reason": "Ein interessanter Forschungsbefund, der aber eng am Thema CO2-Anstieg und Klimaschutz liegt und deshalb zweifelhaft ist.",
+    "found_at": "2026-12-31T14:21:33Z"
+  },
+  {
+    "id": "2ccd6f8b4fc1d64b09bc54ed4ccaa5a4b2edae5f8028ec320c53431a5ddcb4c5",
+    "title": "Ingenieurleistungen des Jahres 2026",
+    "title_original": "Moving the Mormon Temple and Building a Brand New Island: Our Five Feats of Engineering in 2026",
+    "summary": "Ingenieure haben in diesem Jahr ungewöhnliche Bauaufgaben gelöst, etwa das Anheben des Dachs des Olympiastadions in Montreal um 180 Fuß. Die Arbeiten am Stadion sollen bis 2028 weitergehen. Der Beitrag zeigt, wie kreative Technik schwierige Aufgaben meistert.",
+    "category": "wissenschaft",
+    "region": "Montreal, Kanada",
+    "published_at": "2026-12-30T20:00:07Z",
+    "published_time_known": true,
+    "source_name": "Good News Network",
+    "source_url": "https://www.goodnewsnetwork.org/moving-the-mormon-temple-and-building-a-brand-new-island-our-five-feats-of-engineering-in-2026/",
+    "verdict": "QUARANTAENE",
+    "verdict_reason": "Es gibt gute technische Ereignisse, aber der Beitrag ist eine Sammelliste mit gemischtem Charakter.",
+    "found_at": "2026-12-31T14:21:33Z"
   }
 ]
