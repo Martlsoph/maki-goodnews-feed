@@ -1948,5 +1948,35 @@
     "verdict": "POSITIV",
     "verdict_reason": "Ein schönes, bereits geschehenes Wiedersehen mit klar belegtem Ablauf ohne Ausschlussgründe.",
     "found_at": "2026-12-30T14:07:54Z"
+  },
+  {
+    "id": "8329da69883a8f5152cf50b211ebd0e32ea115ecfad045dae330ccbc8aa9be3e",
+    "title": "Jugendlicher restauriert 136 Jahre alte Kirchenorgel",
+    "title_original": "Teaching Himself, Passionate Teen Leads Effort to Repair Town’s 136-year-old Church Organ",
+    "summary": "Der 16-jährige Dominic Botea brachte mit einem örtlichen Orgelbauer eine 136 Jahre alte Orgel in einer Kirche in Bell Buckle wieder zum Klingen. Beim ersten Sonntagsgottesdienst mit seinem Spiel berührte der Klang mehrere Gemeindemitglieder zu Tränen.",
+    "category": "kultur",
+    "region": "Bell Buckle, Tennessee, USA",
+    "published_at": "2027-01-01T14:00:39Z",
+    "published_time_known": true,
+    "source_name": "Good News Network",
+    "source_url": "https://www.goodnewsnetwork.org/teaching-himself-passionate-teen-leads-effort-to-repair-towns-136-year-old-church-organ/",
+    "verdict": "POSITIV",
+    "verdict_reason": "Ein Schüler hat eine Kirchenorgel erfolgreich instand gesetzt, und sie erklingt nun wieder im Gottesdienst.",
+    "found_at": "2027-01-01T14:52:12Z"
+  },
+  {
+    "id": "a3714c31e0fdc409e17132c3c26d4ca09bfc1d02baff818c42ca70b116c03d1d",
+    "title": "Mini-Segelboot aus North Carolina erreicht nach 197 Tagen England",
+    "title_original": "Middle School’s Mini-Sailboat Project ‘Mr. Boat-Jangles’ Completes 197-day Trip, Lands in England",
+    "summary": "Eine Familie aus London fand an einem Strand in Cornwall ein kleines Segelboot und konnte über die Kontaktdaten eine Schulklasse aus North Carolina erreichen. Das Boot war von Schülern gebaut und auf eine lange Reise über den Atlantik geschickt worden.",
+    "category": "gemeinschaft",
+    "region": "Cornwall, England (Start in North Carolina, USA)",
+    "published_at": "2027-01-01T12:00:17Z",
+    "published_time_known": true,
+    "source_name": "Good News Network",
+    "source_url": "https://www.goodnewsnetwork.org/middle-schools-mini-sailboat-project-mr-boat-jangles-completes-197-day-trip-lands-in-england/",
+    "verdict": "POSITIV",
+    "verdict_reason": "Das Boot hat seine Reise über den Atlantik tatsächlich geschafft und wurde von einer Familie gefunden, die Kontakt zu den Schülern aufnehmen möchte.",
+    "found_at": "2027-01-01T14:52:12Z"
   }
 ]
