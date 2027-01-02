@@ -1978,5 +1978,20 @@
     "verdict": "POSITIV",
     "verdict_reason": "Das Boot hat seine Reise über den Atlantik tatsächlich geschafft und wurde von einer Familie gefunden, die Kontakt zu den Schülern aufnehmen möchte.",
     "found_at": "2027-01-01T14:52:12Z"
+  },
+  {
+    "id": "bb4e03fb28b09c8ae50a183203b157af126c1ab3c9ac47ac69ef695e685f6938",
+    "title": "Europäische Wildkatzen bekommen in England wieder Junge",
+    "title_original": "These Little Balls of Fur and Fury Are Breeding in England for the First Time in a Century",
+    "summary": "In der Grafschaft Somerset sind europäische Wildkatzen erstmals seit über hundert Jahren in der englischen Natur wieder zur Welt gekommen. Nach Wiederauswilderungen von 36 Tieren breitet sich die Population auf natürlichem Weg aus. Einige Landwirte sehen den Nutzen der Tiere und helfen bei der Verständigung.",
+    "category": "natur",
+    "region": "Somerset, England",
+    "published_at": "2027-01-01T19:30:23Z",
+    "published_time_known": true,
+    "source_name": "Good News Network",
+    "source_url": "https://www.goodnewsnetwork.org/these-little-balls-of-fur-and-fury-are-breeding-in-england-for-the-first-time-in-a-century/",
+    "verdict": "POSITIV",
+    "verdict_reason": "Ein klar belegter, bereits geschehener Erfolg beim Artenschutz ohne ausgeschlossenen Inhalt.",
+    "found_at": "2027-01-02T13:30:23Z"
   }
 ]
